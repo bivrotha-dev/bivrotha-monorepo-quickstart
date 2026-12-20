@@ -1,0 +1,30 @@
+# One workspace for the three apps. The config action plans it on pull requests and applies it on merge
+# (.github/workflows/bivrotha.yml); the tracking plan itself lives in packages/tracking/schemas.
+version: 1
+properties:
+  - name: web
+  - name: api
+  - name: mobile
+schemas:
+  - name: page_view
+    jsonSchema:
+      type: object
+      required: [path]
+      properties:
+        path: { type: string }
+        title: { type: string }
+  - name: signup
+    jsonSchema:
+      type: object
+      required: [plan]
+      properties:
+        plan: { type: string, enum: [free, pro] }
+  - name: wishlist_opened
+    jsonSchema:
+      type: object
+      required: [list_id]
+      properties:
+        list_id: { type: string }
+# Every app's tracking wrapper names, so `bivrotha generate --check` finds their call sites.
+codegen:
+  calls: [track]

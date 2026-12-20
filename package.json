@@ -1,0 +1,14 @@
+{
+  "name": "bivrotha-monorepo-quickstart",
+  "private": true,
+  "scripts": {
+    "generate": "pnpm --filter @example/tracking generate",
+    "check:events": "pnpm -r --workspace-concurrency=1 check:events",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@bivrotha/cli": ">=0.4.0 <1",
+    "typescript": "^5.9"
+  },
+  "engines": { "node": ">=22" }
+}

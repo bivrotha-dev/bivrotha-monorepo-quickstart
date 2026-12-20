@@ -1,0 +1,19 @@
+{
+  "name": "api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "check:events": "bivrotha generate ../../packages/tracking/schemas --check src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bivrotha/node": ">=0.4.0 <1",
+    "@example/tracking": "workspace:*"
+  },
+  "devDependencies": {
+    "@bivrotha/cli": ">=0.4.0 <1",
+    "@types/node": "^22",
+    "tsx": "^4"
+  }
+}

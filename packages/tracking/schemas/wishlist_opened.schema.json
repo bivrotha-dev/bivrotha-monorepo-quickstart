@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "title": "wishlist_opened",
+  "properties": { "list_id": { "type": "string" } },
+  "required": ["list_id"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@example/tracking",
+  "version": "0.0.0",
+  "private": true,
+  "types": "src/bivrotha-events.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/bivrotha-events.d.ts"
+    }
+  },
+  "scripts": {
+    "generate": "bivrotha generate schemas --format ts-augment --register=@bivrotha/sdk,@bivrotha/node,@bivrotha/react-native --out src"
+  },
+  "devDependencies": {
+    "@bivrotha/cli": ">=0.4.0 <1"
+  }
+}

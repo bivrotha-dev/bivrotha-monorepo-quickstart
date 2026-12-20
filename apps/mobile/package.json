@@ -1,0 +1,16 @@
+{
+  "name": "mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:events": "bivrotha generate ../../packages/tracking/schemas --check src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bivrotha/react-native": "github:bivrotha-dev/bivrotha-react-native",
+    "@example/tracking": "workspace:*"
+  },
+  "devDependencies": {
+    "@bivrotha/cli": ">=0.4.0 <1"
+  }
+}
