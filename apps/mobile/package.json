@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bivrotha/react-native": "github:bivrotha-dev/bivrotha-react-native",
+    "@bivrotha/react-native": ">=0.5.0 <1",
     "@example/tracking": "workspace:*"
   },
   "devDependencies": {
