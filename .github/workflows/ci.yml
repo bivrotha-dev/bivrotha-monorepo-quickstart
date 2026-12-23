@@ -1,0 +1,51 @@
+name: ci
+on:
+  push: { branches: [main, "ci/**"] }
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pnpm install
+      - name: the generated types are the tracking plan's
+        run: pnpm generate && git diff --exit-code packages/tracking
+      - run: pnpm typecheck
+      - name: one check per app (every tracked event has a schema)
+        run: pnpm check:events
+  # The API app, run against the sandbox property: the event it sends must reach the edge as a test event.
+  # Skipped (not failed) when the secrets are absent.
+  sandbox:
+    runs-on: ubuntu-latest
+    env:
+      BIVROTHA_SANDBOX_PROPERTY: ${{ secrets.BIVROTHA_SANDBOX_PROPERTY }}
+      BIVROTHA_SANDBOX_SECRET: ${{ secrets.BIVROTHA_SANDBOX_SECRET }}
+      BIVROTHA_SANDBOX_PUBLIC_KEY: ${{ secrets.BIVROTHA_SANDBOX_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pnpm install
+      - name: sandbox (event status test)
+        run: |
+          [ -n "$BIVROTHA_SANDBOX_SECRET" ] || { echo "no sandbox secrets (a fork, or none set): skipped"; exit 0; }
+          export BIVROTHA_API_KEY=$BIVROTHA_SANDBOX_SECRET BIVROTHA_PROPERTY_ID=$BIVROTHA_SANDBOX_PROPERTY BIVROTHA_TEST=1
+          id=$(node -p 'crypto.randomUUID()')
+          echo "$id" > .sandbox-ids
+          EVENT_ID=$id pnpm --filter api start | tee /dev/stderr | grep -q '^sent'
+          node .github/sandbox-check.mjs verify
+  package-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/check-links.mjs --package .
